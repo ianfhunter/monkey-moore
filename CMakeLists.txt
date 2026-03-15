@@ -14,6 +14,7 @@ enable_testing()
 
 option(BUILD_TESTING "Build unit tests" OFF)
 option(BUILD_BENCHMARKS "Build performance benchmarks" OFF)
+option(BUILD_GUI "Build wxWidgets GUI (requires wxWidgets)" ON)
 option(MMOORE_FORCE_LOGGING "Force enable internal logging in all builds")
 
 if(MMOORE_FORCE_LOGGING)
@@ -22,7 +23,10 @@ if(MMOORE_FORCE_LOGGING)
 endif()
 
 add_subdirectory(src/core)
-add_subdirectory(src/gui)
+add_subdirectory(src/cli)
+if(BUILD_GUI)
+    add_subdirectory(src/gui)
+endif()
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
